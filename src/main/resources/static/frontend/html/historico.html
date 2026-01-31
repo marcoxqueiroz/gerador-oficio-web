@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Consultar histórico de Ofícios</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="home.html" aria-label="Voltar">
+        <img class="icon-back" src="../assets/icons/back.png" alt="Voltar">
+      </a>
+      <h1 class="title">SISTEMA GERENCIADOR DE NÚMERO DE OFÍCIOS</h1>
+    </div>
+  </header>
+
+  <main class="page center">
+    <div class="subtitle">Consultar histórico de Ofícios</div>
+
+    <div class="table-wrap">
+      <table class="table" aria-label="Histórico de ofícios">
+        <thead>
+          <tr>
+            <th>NÚMERO</th>
+            <th>ANO</th>
+            <th>DESTINATÁRIO</th>
+            <th>ASSUNTO</th>
+            <th>AÇÕES</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- MODAL EDITAR -->
+  <div id="editModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="ok">Editar ofício</div>
+
+      <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+        <input id="editDest" class="input" type="text" maxlength="80" placeholder="Destinatário">
+        <input id="editSubject" class="input" type="text" maxlength="120" placeholder="Assunto">
+        <div id="editAlert" class="alert"></div>
+
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:6px;">
+          <button id="btnEditSave" class="btn">SALVAR</button>
+          <button id="btnEditCancel" class="btn">CANCELAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">Desenvolvido por Marcos Henrique Rodrigues Queiroz – Projeto Integrador</footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
