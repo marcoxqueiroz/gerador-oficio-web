@@ -3,6 +3,7 @@ package br.senac.pi.oficio.ui.web;
 import br.senac.pi.oficio.application.*;
 import br.senac.pi.oficio.infra.OficioRepository;
 import br.senac.pi.oficio.ui.web.dto.*;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,9 +19,9 @@ public class OficioController {
     private final OficioRepository repo;
 
     public OficioController(GenerateOficioService generateService,
-                            UpdateOficioService updateService,
-                            DeleteOficioService deleteService,
-                            OficioRepository repo) {
+            UpdateOficioService updateService,
+            DeleteOficioService deleteService,
+            OficioRepository repo) {
         this.generateService = generateService;
         this.updateService = updateService;
         this.deleteService = deleteService;
@@ -28,32 +29,31 @@ public class OficioController {
     }
 
     @PostMapping
-    public ResponseEntity<OficioResponse> create(@RequestBody CreateOficioRequest req){
-        var created = generateService.generate(req.ano, req.assunto, req.destinatario);
+    public ResponseEntity<?> create(@Valid @RequestBody CreateOficioRequest req) {
+        var created = generateService.generate(req.getAno(), req.getAssunto(), req.getDestinatario());
         return ResponseEntity.ok(OficioResponse.from(created));
     }
 
     @GetMapping
-    public List<OficioResponse> list(){
+    public List<OficioResponse> list() {
         return repo.findAll().stream().map(OficioResponse::from).toList();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OficioResponse> get(@PathVariable Long id){
+    public ResponseEntity<OficioResponse> get(@PathVariable Long id) {
         return repo.findById(id)
                 .map(o -> ResponseEntity.ok(OficioResponse.from(o)))
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<OficioResponse> update(@PathVariable Long id,
-                                                 @RequestBody UpdateOficioRequest req){
-        var updated = updateService.update(id, req.assunto, req.destinatario);
+    public ResponseEntity<?> update(@PathVariable Long id, @Valid @RequestBody UpdateOficioRequest req) {
+        var updated = updateService.update(id, req.getAssunto(), req.getDestinatario());
         return ResponseEntity.ok(OficioResponse.from(updated));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id){
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
         deleteService.delete(id);
         return ResponseEntity.noContent().build();
     }
